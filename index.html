@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agnes Aircon Cleaning</title>
+  <style>
+    :root {
+      --bg: #f4fbff;
+      --card: #ffffff;
+      --ink: #17212b;
+      --muted: #5f6f7d;
+      --brand: #0b7fab;
+      --brand-dark: #075c7c;
+      --soft: #e5f6fc;
+      --line: #d8e8ef;
+      --good: #0f8a5f;
+      --warn: #b85c00;
+      --bad: #b3261e;
+      --shadow: 0 10px 30px rgba(11, 127, 171, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, var(--bg), #ffffff);
+      color: var(--ink);
+    }
+
+    header {
+      padding: 22px 18px;
+      background: rgba(255,255,255,0.86);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: var(--brand-dark);
+      font-size: 18px;
+    }
+
+    .small-btn {
+      color: white;
+      background: var(--brand);
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 18px 70px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+      align-items: center;
+      padding: 34px 0 22px;
+    }
+
+    .hero-card, .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 30px;
+    }
+
+    .badge {
+      display: inline-flex;
+      background: var(--soft);
+      color: var(--brand-dark);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(34px, 6vw, 58px);
+      line-height: 0.95;
+      letter-spacing: -2px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 26px;
+      letter-spacing: -0.6px;
+    }
+
+    p {
+      line-height: 1.55;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .hero p { font-size: 18px; }
+
+    .cta {
+      display: inline-block;
+      margin-top: 10px;
+      color: white;
+      background: var(--brand);
+      text-decoration: none;
+      padding: 15px 22px;
+      border-radius: 14px;
+      font-weight: 800;
+      border: 0;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .cta:hover, .small-btn:hover { background: var(--brand-dark); }
+
+    .feature-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .feature-list div {
+      background: #f7fcff;
+      border: 1px solid var(--line);
+      padding: 12px;
+      border-radius: 14px;
+      font-weight: 700;
+    }
+
+    .visual {
+      padding: 22px;
+      min-height: 300px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+
+    .snowflake {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 25%, white, var(--soft));
+      display: grid;
+      place-items: center;
+      font-size: 72px;
+      box-shadow: inset 0 0 30px rgba(11,127,171,0.12);
+      margin-bottom: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 22px 0;
+    }
+
+    .card {
+      padding: 22px;
+    }
+
+    .price {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--brand-dark);
+      margin: 10px 0;
+    }
+
+    .booking {
+      margin-top: 30px;
+      padding: 26px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 18px 0 24px;
+    }
+
+    .step {
+      background: #f7fcff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      font-weight: 800;
+      color: var(--brand-dark);
+    }
+
+    label {
+      font-weight: 800;
+      display: block;
+      margin: 14px 0 7px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 16px;
+      background: white;
+    }
+
+    textarea { min-height: 90px; resize: vertical; }
+
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .slot {
+      border: 1px solid var(--line);
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 13px 10px;
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--brand-dark);
+    }
+
+    .slot:hover {
+      border-color: var(--brand);
+      background: var(--soft);
+    }
+
+    .slot.selected {
+      background: var(--brand);
+      color: white;
+      border-color: var(--brand);
+    }
+
+    .slot small {
+      display: block;
+      font-weight: 600;
+      opacity: 0.8;
+      margin-top: 3px;
+    }
+
+    .notice {
+      margin-top: 14px;
+      padding: 13px;
+      border-radius: 12px;
+      background: #fff8eb;
+      color: var(--warn);
+      border: 1px solid #f5d3a7;
+      display: none;
+    }
+
+    .success {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #ecfff7;
+      color: var(--good);
+      border: 1px solid #bcebd8;
+      display: none;
+      font-weight: 800;
+    }
+
+    .error {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #fff1f0;
+      color: var(--bad);
+      border: 1px solid #f3beb9;
+      display: none;
+      font-weight: 800;
+    }
+
+    footer {
+      padding: 30px 18px;
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      background: white;
+    }
+
+    @media (max-width: 760px) {
+      .hero, .grid, .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        padding: 24px;
+      }
+
+      .visual {
+        min-height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">❄ Agnes Aircon Cleaning</div>
+      <a class="small-btn" href="#book">Book online</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-card">
+        <div class="badge">Agnes Water 4677 + nearby areas</div>
+        <h1>Fresh, clean air from your split system.</h1>
+        <p>Professional air conditioner cleaning for homes, rentals and small businesses around Agnes Water.</p>
+        <a class="cta" href="#book">Book a clean</a>
+        <div class="feature-list">
+          <div>✓ Helps remove mould, dust and odours</div>
+          <div>✓ Better airflow and cleaner indoor air</div>
+          <div>✓ Simple online booking</div>
+        </div>
+      </div>
+
+      <div class="card visual">
+        <div>
+          <div class="snowflake">❄</div>
+          <h2>Split-system cleaning</h2>
+          <p>Starting from <strong>$149</strong>. Final price confirmed before the job.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>What’s included</h2>
+        <p>Indoor unit clean, filters, cover, coil face, barrel fan clean where accessible, drain check and tidy finish.</p>
+      </div>
+      <div class="card">
+        <h2>Price guide</h2>
+        <div class="price">$149</div>
+        <p>For one standard wall split system in Agnes Water. Multi-unit and travel pricing can be added later.</p>
+      </div>
+      <div class="card">
+        <h2>Service areas</h2>
+        <p>Agnes Water, Seventeen Seventy, Round Hill and nearby areas. More zones can be added in the booking sheet.</p>
+      </div>
+    </section>
+
+    <section id="book" class="card booking">
+      <h2>Book online</h2>
+      <p>Choose an available slot, then enter your details. We’ll confirm the booking by message or email.</p>
+
+      <div class="steps">
+        <div class="step">1. Pick service</div>
+        <div class="step">2. Choose slot</div>
+        <div class="step">3. Send booking</div>
+      </div>
+
+      <form id="bookingForm">
+        <label for="service">Service</label>
+        <select id="service" name="service" required>
+          <option value="">Select a service</option>
+          <option>1 split-system clean</option>
+          <option>2 split-system cleans</option>
+          <option>3+ split systems / quote</option>
+        </select>
+
+        <label for="suburb">Suburb / Area</label>
+        <select id="suburb" name="suburb" required>
+          <option value="">Select area</option>
+          <option>Agnes Water</option>
+          <option>Seventeen Seventy</option>
+          <option>Round Hill</option>
+          <option>Miriam Vale</option>
+          <option>Other nearby area</option>
+        </select>
+
+        <label>Available slots</label>
+        <div id="slotGrid" class="slot-grid"></div>
+        <div id="slotNotice" class="notice">Loading available slots...</div>
+
+        <input type="hidden" id="slotId" name="slotId" required>
+        <input type="hidden" id="slotLabel" name="slotLabel">
+
+        <label for="name">Name</label>
+        <input id="name" name="name" required placeholder="Your name">
+
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" required placeholder="Mobile number">
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="Optional email">
+
+        <label for="address">Address</label>
+        <input id="address" name="address" required placeholder="Street address">
+
+        <label for="notes">Notes</label>
+        <textarea id="notes" name="notes" placeholder="Access notes, number of units, heavy mould, parking, pets, etc."></textarea>
+
+        <button id="submitBtn" class="cta" type="submit">Request booking</button>
+
+        <div id="success" class="success">Booking request sent. We’ll confirm it shortly.</div>
+        <div id="error" class="error">Something went wrong. Please try again.</div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Agnes Aircon Cleaning. Test booking system.
+  </footer>
+
+  <script>
+    // Paste your deployed Google Apps Script Web App URL here.
+    const API_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+    const slotGrid = document.getElementById("slotGrid");
+    const slotNotice = document.getElementById("slotNotice");
+    const slotIdInput = document.getElementById("slotId");
+    const slotLabelInput = document.getElementById("slotLabel");
+    const form = document.getElementById("bookingForm");
+    const success = document.getElementById("success");
+    const errorBox = document.getElementById("error");
+    const submitBtn = document.getElementById("submitBtn");
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function showNotice(message) {
+      slotNotice.style.display = "block";
+      slotNotice.textContent = message;
+    }
+
+    function hideNotice() {
+      slotNotice.style.display = "none";
+    }
+
+    function formatSlot(slot) {
+      const label = `${slot.date} at ${slot.time}`;
+      const zone = slot.zone ? `Area: ${slot.zone}` : "";
+      return { label, zone };
+    }
+
+    async function loadSlots() {
+      if (!API_URL || API_URL.includes("PASTE_YOUR")) {
+        showNotice("Add your Google Apps Script Web App URL in index.html to load real slots.");
+        return;
+      }
+
+      showNotice("Loading available slots...");
+
+      try {
+        const response = await fetch(`${API_URL}?action=getSlots`);
+        const data = await response.json();
+
+        slotGrid.innerHTML = "";
+
+        if (!data.ok || !data.slots || data.slots.length === 0) {
+          showNotice("No slots are currently available. Please check back soon.");
+          return;
+        }
+
+        hideNotice();
+
+        data.slots.forEach(slot => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "slot";
+          const formatted = formatSlot(slot);
+          button.innerHTML = `${formatted.label}<small>${formatted.zone}</small>`;
+
+          button.addEventListener("click", () => {
+            document.querySelectorAll(".slot").forEach(el => el.classList.remove("selected"));
+            button.classList.add("selected");
+            slotIdInput.value = slot.slotId;
+            slotLabelInput.value = formatted.label;
+          });
+
+          slotGrid.appendChild(button);
+        });
+      } catch (err) {
+        console.error(err);
+        showNotice("Could not load slots. Check your Apps Script deployment URL.");
+      }
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      success.style.display = "none";
+      errorBox.style.display = "none";
+
+      if (!slotIdInput.value) {
+        errorBox.textContent = "Please select an available slot first.";
+        errorBox.style.display = "block";
+        return;
+      }
+
+      if (!API_URL || API_URL.includes("PASTE_YOUR")) {
+        errorBox.textContent = "https://script.google.com/macros/s/AKfycby_tHFPrgwVXB0uObu7b21wm9wbcydZ3YjsbLXYtMmjYdSX7LjPCUroH-1GQM9aq4ml3Q/exec";
+        errorBox.style.display = "block";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+
+      const payload = Object.fromEntries(new FormData(form).entries());
+      payload.action = "bookSlot";
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        if (!data.ok) {
+          throw new Error(data.message || "Booking failed");
+        }
+
+        success.textContent = data.message || "Booking request sent. We’ll confirm it shortly.";
+        success.style.display = "block";
+        form.reset();
+        slotIdInput.value = "";
+        slotLabelInput.value = "";
+        await loadSlots();
+      } catch (err) {
+        console.error(err);
+        errorBox.textContent = err.message || "Something went wrong. Please try again.";
+        errorBox.style.display = "block";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Request booking";
+      }
+    });
+
+    loadSlots();
+  </script>
+</body>
+</html>
